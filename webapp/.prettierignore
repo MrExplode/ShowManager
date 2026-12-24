@@ -1,6 +1,4 @@
 # Package Managers
-package-lock.json
-pnpm-lock.yaml
-pnpm-workspace.yaml
+bun.lock
 
 src/lib/components/ui
