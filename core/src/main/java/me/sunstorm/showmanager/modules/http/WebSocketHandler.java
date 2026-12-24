@@ -60,7 +60,7 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
 
     @Override
     public void handleConnect(@NotNull WsConnectContext ctx) {
-        var host = ctx.session.getRemoteAddress() instanceof InetSocketAddress r ? r.getHostString() : "unknown";
+        var host = ctx.session.getRemoteSocketAddress() instanceof InetSocketAddress r ? r.getHostString() : "unknown";
         log.info("[WS] {} connected", host);
         wsClients.add(ctx);
         JsonArray logs = new JsonArray();
@@ -74,7 +74,7 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
 
     @Override
     public void handleClose(@NotNull WsCloseContext ctx) {
-        if (ctx.session.getRemoteAddress() instanceof InetSocketAddress remote) {
+        if (ctx.session.getRemoteSocketAddress() instanceof InetSocketAddress remote) {
             log.info("[WS] {} disconnected", remote.getHostString());
         } else {
             log.info("[WS] unknown disconnect");
@@ -84,7 +84,7 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
 
     @Override
     public void handleError(@NotNull WsErrorContext ctx) {
-        if (ctx.session.getRemoteAddress() instanceof InetSocketAddress remote) {
+        if (ctx.session.getRemoteSocketAddress() instanceof InetSocketAddress remote) {
             log.error("[WS] Error on {}", remote.getHostString(), ctx.error());
         } else {
             log.error("[WS] Error on unknown client", ctx.error());

@@ -3,10 +3,12 @@ package me.sunstorm.showmanager.modules.http;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import io.javalin.Javalin;
+import io.javalin.config.RoutesConfig;
+import io.javalin.http.Header;
 import io.javalin.http.staticfiles.Location;
-import io.javalin.http.util.NaiveRateLimit;
 import io.javalin.json.JsonMapper;
 import io.javalin.plugin.bundled.CorsPluginConfig;
+import io.javalin.plugin.bundled.RateLimitPlugin;
 import me.sunstorm.showmanager.Constants;
 import me.sunstorm.showmanager.eventsystem.EventBus;
 import me.sunstorm.showmanager.modules.http.controller.AudioController;
@@ -74,21 +76,26 @@ public class HttpModule extends Module {
             }
 
             config.bundledPlugins.enableCors(cors -> cors.addRule(CorsPluginConfig.CorsRule::anyHost));
+            // one budget per client and method; the plugin's default key would give every endpoint its own
+            config.registerPlugin(new RateLimitPlugin(limit -> limit.setKeyFunction(ctx -> {
+                String forwardedFor = ctx.header(Header.X_FORWARDED_FOR);
+                return (forwardedFor == null ? ctx.ip() : forwardedFor.split(",")[0]) + ctx.method();
+            })));
+            setupRouting(config.routes);
         });
         javalin.start(host, port);
-        setupRouting();
     }
 
-    private void setupRouting() {
-        javalin.ws("", ws -> {
+    private void setupRouting(RoutesConfig routes) {
+        routes.ws("", ws -> {
             WebSocketHandler wsHandler = feather.instance(WebSocketHandler.class);
             ws.onConnect(wsHandler);
             ws.onClose(wsHandler);
             ws.onMessage(wsHandler);
             ws.onError(wsHandler);
         });
-        javalin.before(ctx -> NaiveRateLimit.requestPerTimeUnit(ctx, 100, TimeUnit.MINUTES));
-        RoutingManager.create(javalin,
+        routes.before(ctx -> ctx.with(RateLimitPlugin.class).requestPerTimeUnit(100, TimeUnit.MINUTES));
+        RoutingManager.create(routes,
                 feather::instance,
                 AudioController.class,
                 ClusterController.class,

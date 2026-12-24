@@ -1,8 +1,8 @@
 package me.sunstorm.showmanager.modules.http.routing;
 
-import io.javalin.Javalin;
 import io.javalin.http.Context;
 import io.javalin.http.Handler;
+import io.javalin.router.JavalinDefaultRoutingApi;
 import me.sunstorm.showmanager.modules.http.routing.annotate.Get;
 import me.sunstorm.showmanager.modules.http.routing.annotate.PathPrefix;
 import me.sunstorm.showmanager.modules.http.routing.annotate.Post;
@@ -34,11 +34,11 @@ public class RoutingManager {
     /**
      * Creates the javalin routes.
      *
-     * @param javalin The javalin instance
+     * @param routes The javalin routing config
      * @param handlers The handler classes
      */
-    public static void create(@NotNull Javalin javalin, Class<?>... handlers) {
-        create(javalin, (c) -> {
+    public static void create(@NotNull JavalinDefaultRoutingApi routes, Class<?>... handlers) {
+        create(routes, (c) -> {
             try {
                 return c.getConstructor().newInstance();
             } catch (ReflectiveOperationException e) {
@@ -52,11 +52,11 @@ public class RoutingManager {
      * Creates the javalin routes. <br>
      * The instance factory allows the customization of instance creation, e.g. using dependency injection.
      *
-     * @param javalin The javalin instance
+     * @param routes The javalin routing config
      * @param instanceFactory The instance factory function
      * @param handlers The handler classes
      */
-    public static void create(@NotNull Javalin javalin, Function<Class<?>, Object> instanceFactory, Class<?>... handlers) {
+    public static void create(@NotNull JavalinDefaultRoutingApi routes, Function<Class<?>, Object> instanceFactory, Class<?>... handlers) {
         log.info("Starting route creation");
         for (Class<?> handlerClass : handlers) {
             try {
@@ -85,10 +85,10 @@ public class RoutingManager {
                         Handler handlerInstance = (Handler) referenceSite.getTarget().bindTo(classInstance).invoke();
                         switch (getType(method)) {
                             case GET:
-                                javalin.get(pathPrefix + method.getAnnotation(Get.class).value(), handlerInstance);
+                                routes.get(pathPrefix + method.getAnnotation(Get.class).value(), handlerInstance);
                                 break;
                             case POST:
-                                javalin.post(pathPrefix + method.getAnnotation(Post.class).value(), handlerInstance);
+                                routes.post(pathPrefix + method.getAnnotation(Post.class).value(), handlerInstance);
                                 break;
                         }
                     } catch (Throwable e) {

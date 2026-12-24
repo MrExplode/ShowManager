@@ -1,7 +1,7 @@
 package me.sunstorm.showmanager.http;
 
-import io.javalin.Javalin;
 import io.javalin.http.Handler;
+import io.javalin.router.JavalinDefaultRoutingApi;
 import me.sunstorm.showmanager.http.impl.PrefixDummy;
 import me.sunstorm.showmanager.http.impl.RouteDummy;
 import me.sunstorm.showmanager.modules.http.routing.RoutingManager;
@@ -15,31 +15,31 @@ public class RoutingTests {
 
     @Test
     void testGetRouting() {
-        Javalin javalin = mock(Javalin.class);
-        RoutingManager.create(javalin, RouteDummy.class);
+        JavalinDefaultRoutingApi routes = mock(JavalinDefaultRoutingApi.class);
+        RoutingManager.create(routes, RouteDummy.class);
         ArgumentCaptor<String> pathCaptor = ArgumentCaptor.forClass(String.class);
         ArgumentCaptor<Handler> handlerCaptor = ArgumentCaptor.forClass(Handler.class);
-        verify(javalin).get(pathCaptor.capture(), handlerCaptor.capture());
+        verify(routes).get(pathCaptor.capture(), handlerCaptor.capture());
         assertThat(pathCaptor.getValue()).isEqualTo("/test/path/1");
     }
 
     @Test
     void testPostRouting() {
-        Javalin javalin = mock(Javalin.class);
-        RoutingManager.create(javalin, RouteDummy.class);
+        JavalinDefaultRoutingApi routes = mock(JavalinDefaultRoutingApi.class);
+        RoutingManager.create(routes, RouteDummy.class);
         ArgumentCaptor<String> pathCaptor = ArgumentCaptor.forClass(String.class);
         ArgumentCaptor<Handler> handlerCaptor = ArgumentCaptor.forClass(Handler.class);
-        verify(javalin).post(pathCaptor.capture(), handlerCaptor.capture());
+        verify(routes).post(pathCaptor.capture(), handlerCaptor.capture());
         assertThat(pathCaptor.getValue()).isEqualTo("/test/path/2");
     }
 
     @Test
     void testPathPrefix() {
-        Javalin javalin = mock(Javalin.class);
-        RoutingManager.create(javalin, PrefixDummy.class);
+        JavalinDefaultRoutingApi routes = mock(JavalinDefaultRoutingApi.class);
+        RoutingManager.create(routes, PrefixDummy.class);
         ArgumentCaptor<String> pathCaptor = ArgumentCaptor.forClass(String.class);
         ArgumentCaptor<Handler> handlerCaptor = ArgumentCaptor.forClass(Handler.class);
-        verify(javalin).get(pathCaptor.capture(), handlerCaptor.capture());
+        verify(routes).get(pathCaptor.capture(), handlerCaptor.capture());
         assertThat(pathCaptor.getValue()).isEqualTo("/prefix/test/path");
     }
 }
