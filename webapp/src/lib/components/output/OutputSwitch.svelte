@@ -1,11 +1,11 @@
 <script lang="ts">
-    import { Switch } from '@/ui/switch'
-    import { Label } from '@/ui/label'
-    import { Badge } from '@/ui/badge'
-    import * as Tooltip from '@/ui/tooltip'
+    import { Switch } from '#lib/components/ui/switch/index.ts'
+    import { Label } from '#lib/components/ui/label/index.ts'
+    import { Badge } from '#lib/components/ui/badge/index.ts'
+    import * as Tooltip from '#lib/components/ui/tooltip/index.ts'
     import type { Writable } from 'svelte/store'
-    import type { OutputType } from '$lib/data/types'
-    import { cluster } from '$lib/data/cluster'
+    import type { OutputType } from '#lib/data/types.ts'
+    import { cluster } from '#lib/data/cluster.ts'
 
     let {
         outputName,

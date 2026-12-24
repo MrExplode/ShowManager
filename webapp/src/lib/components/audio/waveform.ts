@@ -1,5 +1,5 @@
-import { loadedAudio, playing } from '$lib/data/audio'
-import { currentTime } from '$lib/data/control'
+import { loadedAudio, playing } from '#lib/data/audio.ts'
+import { currentTime } from '#lib/data/control.ts'
 import type { EventEmitterForPlayerEvents, PlayerAdapter } from 'peaks.js'
 import { get } from 'svelte/store'
 

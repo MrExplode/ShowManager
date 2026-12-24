@@ -1,10 +1,10 @@
 <script lang="ts">
     import Ellipsis from '@lucide/svelte/icons/ellipsis'
     import CircleX from '@lucide/svelte/icons/circle-x'
-    import { Button } from '@/ui/button'
-    import * as Dropdown from '@/ui/dropdown-menu'
-    import type { ScheduledEvent } from '$lib/data/types'
-    import { deleteEvents } from '$lib/data/scheduler'
+    import { Button } from '#lib/components/ui/button/index.ts'
+    import * as Dropdown from '#lib/components/ui/dropdown-menu/index.ts'
+    import type { ScheduledEvent } from '#lib/data/types.ts'
+    import { deleteEvents } from '#lib/data/scheduler.ts'
 
     // todo - hold event id
     let { event }: { event: ScheduledEvent } = $props()

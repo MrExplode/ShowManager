@@ -1,12 +1,12 @@
 <script lang="ts">
-    import { Button, buttonVariants } from '@/ui/button'
-    import * as Dialog from '@/ui/dialog'
-    import * as Field from '@/ui/field'
-    import { Input } from '@/ui/input'
+    import { Button, buttonVariants } from '#lib/components/ui/button/index.ts'
+    import * as Dialog from '#lib/components/ui/dialog/index.ts'
+    import * as Field from '#lib/components/ui/field/index.ts'
+    import { Input } from '#lib/components/ui/input/index.ts'
     import { toast } from 'svelte-sonner'
-    import { fromString } from '$lib/data/types'
-    import { playing, setTime } from '$lib/data/control'
-    import { cn } from '$utils'
+    import { fromString } from '#lib/data/types.ts'
+    import { playing, setTime } from '#lib/data/control.ts'
+    import { cn } from '#lib/utils.ts'
 
     let { disabled, class: classNames = '' }: { disabled: boolean; class?: string } = $props()
 

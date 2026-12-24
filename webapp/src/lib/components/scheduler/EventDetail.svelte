@@ -4,9 +4,9 @@
         type ScheduledEvent,
         type ScheduledJumpEvent,
         type ScheduledOscEvent
-    } from '$lib/data/types'
-    import { Badge } from '@/ui/badge'
-    import * as Tooltip from '@/ui/tooltip'
+    } from '#lib/data/types.ts'
+    import { Badge } from '#lib/components/ui/badge/index.ts'
+    import * as Tooltip from '#lib/components/ui/tooltip/index.ts'
 
     let { event }: { event: ScheduledEvent } = $props()
     let packet = $derived(event.type == 'osc' ? (event as ScheduledOscEvent).packet : null)

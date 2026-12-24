@@ -1,14 +1,14 @@
 <script lang="ts">
     import Peaks, { type PeaksInstance, type PeaksOptions } from 'peaks.js'
-    import { loadedAudio } from '$lib/data/audio'
+    import { loadedAudio } from '#lib/data/audio.ts'
     import LoaderCircle from '@lucide/svelte/icons/loader-circle'
     import ZoomIn from '@lucide/svelte/icons/zoom-in'
     import ZoomOut from '@lucide/svelte/icons/zoom-out'
     import Expand from '@lucide/svelte/icons/expand'
     import Shrink from '@lucide/svelte/icons/shrink'
-    import { player } from '@/audio/waveform'
-    import { Button } from '@/ui/button'
-    import { dev } from '$app/environment'
+    import { player } from '#lib/components/audio/waveform.ts'
+    import { Button } from '#lib/components/ui/button/index.ts'
+    import { dev } from '$app/env'
 
     const URL = dev ? 'http://localhost:7000/audio/samples' : '/audio/samples'
 

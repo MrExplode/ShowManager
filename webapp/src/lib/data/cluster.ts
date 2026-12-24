@@ -1,6 +1,6 @@
 import { derived, writable } from 'svelte/store'
-import { get } from '$lib/data/api'
-import type { ClusterState } from '$lib/data/types'
+import { get } from '#lib/data/api.ts'
+import type { ClusterState } from '#lib/data/types.ts'
 
 const standalone: ClusterState = {
     enabled: false,

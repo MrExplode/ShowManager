@@ -1,6 +1,6 @@
 import { writable } from 'svelte/store'
-import { get, post } from '$lib/data/api'
-import type { LogEntry, Timecode } from '$lib/data/types'
+import { get, post } from '#lib/data/api.ts'
+import type { LogEntry, Timecode } from '#lib/data/types.ts'
 
 export const playing = writable(false)
 export const paused = writable(false)

@@ -1,5 +1,5 @@
 import { writable, get as getValue } from 'svelte/store'
-import { get, post, wait } from './api'
+import { get, post, wait } from './api.ts'
 
 let isSyncing = true
 export const artNetOutput = writable(false)

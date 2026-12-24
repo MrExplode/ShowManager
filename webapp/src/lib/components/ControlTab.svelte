@@ -1,8 +1,8 @@
 <script lang="ts">
-    import OutputPanel from '@/output/OutputPanel.svelte'
-    import TimePanel from '@/time/TimePanel.svelte'
-    import AudioPanel from '@/audio/AudioPanel.svelte'
-    import SchedulerPanel from '@/scheduler/SchedulerPanel.svelte'
+    import OutputPanel from '#lib/components/output/OutputPanel.svelte'
+    import TimePanel from '#lib/components/time/TimePanel.svelte'
+    import AudioPanel from '#lib/components/audio/AudioPanel.svelte'
+    import SchedulerPanel from '#lib/components/scheduler/SchedulerPanel.svelte'
 </script>
 
 <div class="grid grid-cols-1 gap-4 xl:grid-cols-3">

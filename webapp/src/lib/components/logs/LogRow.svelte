@@ -1,8 +1,8 @@
 <script lang="ts">
-    import * as Collapsible from '@/ui/collapsible'
-    import { Button } from '@/ui/button'
-    import type { LogEntry, LogLevel } from '$lib/data/types'
-    import { cn } from '$utils'
+    import * as Collapsible from '#lib/components/ui/collapsible/index.ts'
+    import { Button } from '#lib/components/ui/button/index.ts'
+    import type { LogEntry, LogLevel } from '#lib/data/types.ts'
+    import { cn } from '#lib/utils.ts'
     import ChevronRight from '@lucide/svelte/icons/chevron-right'
 
     let { entry }: { entry: LogEntry } = $props()

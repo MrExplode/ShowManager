@@ -1,7 +1,7 @@
 <script lang="ts">
-    import { connected } from '$lib/data/control'
-    import LoadingScreen from '@/LoadingScreen.svelte'
-    import LandingScreen from '@/LandingScreen.svelte'
+    import { connected } from '#lib/data/control.ts'
+    import LoadingScreen from '#lib/components/LoadingScreen.svelte'
+    import LandingScreen from '#lib/components/LandingScreen.svelte'
 </script>
 
 {#if $connected}

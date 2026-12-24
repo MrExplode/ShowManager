@@ -7,15 +7,15 @@ import type {
     OutputMessage,
     SchedulerMessage,
     TimeMessage
-} from '$lib/data/types'
-import { setCluster } from '$lib/data/cluster'
+} from '#lib/data/types.ts'
+import { setCluster } from '#lib/data/cluster.ts'
 import {
     playing as audioPlaying,
     syncAudio,
     syncMarkers,
     volume,
     setSyncing as audioSyncing
-} from '$lib/data/audio'
+} from '#lib/data/audio.ts'
 import {
     connected,
     currentTime,
@@ -24,7 +24,7 @@ import {
     syncPlaying,
     loadLogs,
     addLog
-} from '$lib/data/control'
+} from '#lib/data/control.ts'
 import {
     artNetOutput,
     audioOutput,
@@ -33,8 +33,8 @@ import {
     setSyncing as outputSyncing,
     schedulerActive,
     syncOutputs
-} from '$lib/data/output'
-import { executedIds, syncEvents, syncRecording } from '$lib/data/scheduler'
+} from '#lib/data/output.ts'
+import { executedIds, syncEvents, syncRecording } from '#lib/data/scheduler.ts'
 import { get } from 'svelte/store'
 
 export const handle = async (msg: Message) => {

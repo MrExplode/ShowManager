@@ -1,8 +1,8 @@
-import { dev } from '$app/environment'
+import { dev } from '$app/env'
 import { get } from 'svelte/store'
-import type { Message } from '$lib/data/types'
-import { connected, retryCountdown } from '$lib/data/control'
-import { handle } from '$lib/data/message_handler'
+import type { Message } from '#lib/data/types.ts'
+import { connected, retryCountdown } from '#lib/data/control.ts'
+import { handle } from '#lib/data/message_handler.ts'
 
 let socket: WebSocket | null = null
 let pingTaskId = -1

@@ -1,5 +1,5 @@
 <script lang="ts">
-    import * as Card from '@/ui/card'
+    import * as Card from '#lib/components/ui/card/index.ts'
 
     import {
         artNetOutput,
@@ -7,10 +7,10 @@
         ltcOutput,
         oscOutput,
         schedulerActive
-    } from '$lib/data/output'
-    import OutputSwitch from '@/output/OutputSwitch.svelte'
-    import { playing } from '$lib/data/control'
-    import { cluster } from '$lib/data/cluster'
+    } from '#lib/data/output.ts'
+    import OutputSwitch from '#lib/components/output/OutputSwitch.svelte'
+    import { playing } from '#lib/data/control.ts'
+    import { cluster } from '#lib/data/cluster.ts'
 
     let clustered = $derived($cluster.enabled)
 </script>

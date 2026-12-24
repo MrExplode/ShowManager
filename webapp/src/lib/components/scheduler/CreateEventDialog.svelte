@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { addEvent } from '$lib/data/scheduler'
+    import { addEvent } from '#lib/data/scheduler.ts'
     import {
         eventTypes,
         fromString,
@@ -7,14 +7,14 @@
         type ScheduledEventType,
         type ScheduledJumpEvent,
         type ScheduledOscEvent
-    } from '$lib/data/types'
-    import { cn } from '$utils'
-    import { Button, buttonVariants } from '@/ui/button'
-    import * as Dialog from '@/ui/dialog'
-    import { Input } from '@/ui/input'
-    import * as Select from '@/ui/select'
-    import { Separator } from '@/ui/separator'
-    import * as Tooltip from '@/ui/tooltip'
+    } from '#lib/data/types.ts'
+    import { cn } from '#lib/utils.ts'
+    import { Button, buttonVariants } from '#lib/components/ui/button/index.ts'
+    import * as Dialog from '#lib/components/ui/dialog/index.ts'
+    import { Input } from '#lib/components/ui/input/index.ts'
+    import * as Select from '#lib/components/ui/select/index.ts'
+    import { Separator } from '#lib/components/ui/separator/index.ts'
+    import * as Tooltip from '#lib/components/ui/tooltip/index.ts'
     import { toast } from 'svelte-sonner'
 
     let { class: classNames = '' }: { class?: string } = $props()

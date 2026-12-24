@@ -1,5 +1,5 @@
-import { renderComponent, renderSnippet } from '@/ui/data-table'
-import { formatTime, type ScheduledEvent } from '$lib/data/types'
+import { renderComponent, renderSnippet } from '#lib/components/ui/data-table/index.ts'
+import { formatTime, type ScheduledEvent } from '#lib/data/types.ts'
 import type { ColumnDef } from '@tanstack/table-core'
 import { createRawSnippet } from 'svelte'
 import EventTableAction from './EventTableAction.svelte'

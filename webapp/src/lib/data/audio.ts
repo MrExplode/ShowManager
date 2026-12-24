@@ -1,7 +1,7 @@
-import type Marker from '$lib/data/types'
+import type Marker from '#lib/data/types.ts'
 import { writable, get as getValue } from 'svelte/store'
-import { get, post, wait } from '$lib/data/api'
-import type { AudioTrack } from '$lib/data/types'
+import { get, post, wait } from '#lib/data/api.ts'
+import type { AudioTrack } from '#lib/data/types.ts'
 
 let isSyncing = true
 export const loadedAudio = writable<AudioTrack | null>(null)

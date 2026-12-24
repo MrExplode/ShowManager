@@ -1,3 +1,3 @@
-import { load } from '$lib/data/websocket'
+import { load } from '#lib/data/websocket.ts'
 
 load()

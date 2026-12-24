@@ -1,5 +1,5 @@
 import type { ColumnDef } from '@tanstack/table-core'
-import { formatTime, type AudioTrack } from '$lib/data/types'
+import { formatTime, type AudioTrack } from '#lib/data/types.ts'
 
 export const columns: ColumnDef<AudioTrack>[] = [
     {

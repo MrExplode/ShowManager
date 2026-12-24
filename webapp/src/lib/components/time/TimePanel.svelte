@@ -1,15 +1,23 @@
 <script lang="ts">
-    import { currentTime, playing, paused, play, pause, stop, quickJump } from '$lib/data/control'
-    import { cluster } from '$lib/data/cluster'
+    import {
+        currentTime,
+        playing,
+        paused,
+        play,
+        pause,
+        stop,
+        quickJump
+    } from '#lib/data/control.ts'
+    import { cluster } from '#lib/data/cluster.ts'
 
     import Play from '@lucide/svelte/icons/play'
     import Pause from '@lucide/svelte/icons/pause'
     import Square from '@lucide/svelte/icons/square'
     import Rewind from '@lucide/svelte/icons/rewind'
     import FastForward from '@lucide/svelte/icons/fast-forward'
-    import { Button } from '@/ui/button'
-    import * as Card from '@/ui/card'
-    import { Badge } from '@/ui/badge'
+    import { Button } from '#lib/components/ui/button/index.ts'
+    import * as Card from '#lib/components/ui/card/index.ts'
+    import { Badge } from '#lib/components/ui/badge/index.ts'
     import SetTimeDialog from './SetTimeDialog.svelte'
 
     const pad = (n: number) => n.toString().padStart(2, '0')

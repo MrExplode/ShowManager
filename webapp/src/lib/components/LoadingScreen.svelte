@@ -1,7 +1,7 @@
 <script lang="ts">
-    import * as Empty from '@/ui/empty'
-    import { Spinner } from '@/ui/spinner'
-    import { retryCountdown } from '$lib/data/control'
+    import * as Empty from '#lib/components/ui/empty/index.ts'
+    import { Spinner } from '#lib/components/ui/spinner/index.ts'
+    import { retryCountdown } from '#lib/data/control.ts'
 </script>
 
 <div class="flex min-h-screen items-center justify-center p-6">

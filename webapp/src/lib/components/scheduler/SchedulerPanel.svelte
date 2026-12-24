@@ -1,10 +1,10 @@
 <script lang="ts">
-    import * as Card from '@/ui/card'
-    import DataTable from '$components/DataTable.svelte'
-    import { events } from '$lib/data/scheduler'
-    import { columns } from '@/scheduler/event_columns'
+    import * as Card from '#lib/components/ui/card/index.ts'
+    import DataTable from '#lib/components/DataTable.svelte'
+    import { events } from '#lib/data/scheduler.ts'
+    import { columns } from '#lib/components/scheduler/event_columns.ts'
     import CreateEventDialog from './CreateEventDialog.svelte'
-    import { ScrollArea } from '$components/ui/scroll-area'
+    import { ScrollArea } from '#lib/components/ui/scroll-area/index.ts'
 </script>
 
 <Card.Root class="h-full">

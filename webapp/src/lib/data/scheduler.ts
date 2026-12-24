@@ -1,6 +1,6 @@
 import { writable } from 'svelte/store'
-import type { ScheduledEvent } from '$lib/data/types'
-import { get, post, wait } from '$lib/data/api'
+import type { ScheduledEvent } from '#lib/data/types.ts'
+import { get, post, wait } from '#lib/data/api.ts'
 
 let isSyncing = true
 export const events = writable<ScheduledEvent[]>([])
