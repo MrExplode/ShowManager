@@ -1,21 +1,23 @@
-<script lang="ts" generics="TData, TValue">
-    import { type ColumnDef, getCoreRowModel } from '@tanstack/table-core'
-    import { createSvelteTable, FlexRender } from '#lib/components/ui/data-table/index.ts'
+<script lang="ts" generics="TData extends RowData">
+    import { type ColumnDef, type RowData, createTable, FlexRender } from '@tanstack/svelte-table'
     import * as Table from '#lib/components/ui/table/index.ts'
+    import { features, type DataTableFeatures } from '#lib/components/table_features.ts'
 
-    type DateTableProps<TData, TValue> = {
-        columns: ColumnDef<TData, TValue>[]
+    type DataTableProps<TData extends RowData> = {
+        columns: ColumnDef<DataTableFeatures, TData>[]
         data: TData[]
     }
 
-    let { data, columns }: DateTableProps<TData, TValue> = $props()
+    let { data, columns }: DataTableProps<TData> = $props()
 
-    const table = createSvelteTable({
+    const table = createTable({
+        features,
         get data() {
             return data
         },
-        columns,
-        getCoreRowModel: getCoreRowModel()
+        get columns() {
+            return columns
+        }
     })
 </script>
 
@@ -27,10 +29,7 @@
                     {#each headerGroup.headers as header (header.id)}
                         <Table.Head>
                             {#if !header.isPlaceholder}
-                                <FlexRender
-                                    content={header.column.columnDef.header}
-                                    context={header.getContext()}
-                                />
+                                <FlexRender {header} />
                             {/if}
                         </Table.Head>
                     {/each}
@@ -39,13 +38,10 @@
         </Table.Header>
         <Table.Body>
             {#each table.getRowModel().rows as row (row.id)}
-                <Table.Row data-state={row.getIsSelected() && 'selected'}>
-                    {#each row.getVisibleCells() as cell (cell.id)}
+                <Table.Row>
+                    {#each row.getAllCells() as cell (cell.id)}
                         <Table.Cell>
-                            <FlexRender
-                                content={cell.column.columnDef.cell}
-                                context={cell.getContext()}
-                            />
+                            <FlexRender {cell} />
                         </Table.Cell>
                     {/each}
                 </Table.Row>

@@ -28,7 +28,7 @@
         "@sveltejs/ts-content-mapper": "^0.2.2",
         "@sveltejs/vite-plugin-svelte": "^7.3.2",
         "@tailwindcss/vite": "^4.3.5",
-        "@tanstack/table-core": "^8.21.3",
+        "@tanstack/svelte-table": "^9.3.7",
         "@types/eslint": "^9.6.1",
         "bits-ui": "2.24.1",
         "clsx": "^2.1.1",
