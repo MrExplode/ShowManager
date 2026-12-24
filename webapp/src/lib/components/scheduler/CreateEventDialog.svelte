@@ -82,9 +82,9 @@
     <Dialog.Root bind:open={isOpen}>
         <Dialog.Trigger>
             <Tooltip.Root>
-                <Tooltip.Trigger class={cn(buttonVariants({ variant: 'secondary' }), classNames)}
-                    >New</Tooltip.Trigger
-                >
+                <Tooltip.Trigger class={cn(buttonVariants({ variant: 'secondary' }), classNames)}>
+                    New
+                </Tooltip.Trigger>
                 <Tooltip.Content>
                     <p>Create a new scheduled event</p>
                 </Tooltip.Content>
